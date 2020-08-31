@@ -21,7 +21,7 @@ required and optional variables:
 the first few records of the [test dataset](https://raw.githubusercontent.com/RhoInc/data-library/master/data/clinical-trials/renderer-specific/adtimelines.csv):
 
 | id | event | event_order | stdy | endy | dur | seq |
-|:--------|:-------|:-----|:-----|:----|
+|:---|:------|:------------|:-----|:-----|:----|:----|
 |01-001|Adverse Event|3|57|86|30|1|
 |01-001|Adverse Event|3|19|26|8|2|
 |01-001|Concomitant Medication|2|1|97|98|3|
