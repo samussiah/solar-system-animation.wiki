@@ -1,7 +1,7 @@
 ## Controls
 allows the user to manipulate the animation
 
-- located at the top
+- located at the top above the sidebar and controls
 - spans the full width of the webpage
 
 #### speed
@@ -54,19 +54,36 @@ controls the color and/or size of the bubbles
 ## Sidebar
 provides information about the animation
 
-- located on the left side
-- contains the legend, the timer, and the cumulate number of events frequency table
+- located to the left of the canvas and beneath the controls
+- contains the legend, the timer, and the cumulative number of events frequency table
 - same height as animation
 - 20% of the width of the webpage
 
 #### legend
+defines the aesthetic of the bubbles
 
+- aesthetic:color - rectangular legend of the [red-yellow-green color scheme](https://github.com/d3/d3-scale-chromatic/blob/v2.0.0/README.md#interpolateRdYlGn)
+- aesthetic:size - sequence of circles from small to large
+- aesthetic:both - sequence of circles from small to large colored with the [red-yellow-green color scheme](https://github.com/d3/d3-scale-chromatic/blob/v2.0.0/README.md#interpolateRdYlGn)
+- invisible if no events are selected
 
 #### timer
+a text-based timer with an animated circle that indicates the completion percentage of the animation
+
+- timer displays the number of units of time the have passed
+- circle visualizes the completion percentage of the animation
+- completion percentage is displayed inside the circle
 
 #### table
+a frequency table of the cumulative number of each event
+
+- event type appears in the first column
+- frequency appears in the second column
 
 ## Canvas
+the animation itself: a solar system with one or more states in each orbit and the base state in the center
+
+- located to the right of the sidebar and beneath the controls
 
 #### background
 
