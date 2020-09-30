@@ -1,3 +1,8 @@
+- animation progresses from the least timepoint (day 1 typically) to the greatest timepoint (longest duration of any one individual)
+- each bubble represents an individual in the data
+- at any given timepoint all individuals in a given state should be displayed at the corresponding focus
+
+
 ## Controls
 allows the user to manipulate the animation
 
@@ -86,9 +91,28 @@ the animation itself: a solar system with one or more states in each orbit and t
 - located to the right of the sidebar and beneath the controls
 
 #### background
+contains the orbits as well as any static bubbles - individuals whose state never changes
 
-#### middleground
+- static bubbles appear at the beginning of the animation behind the non-static bubbles
+- orbits appear behind the bubbles and the focus annotations
+- orbits pulse depending on the number of individuals moving in less the number of individuals moving out
+
+#### middle ground
+contains the (non-static) bubbles
+
+- appears in front of the orbits
+- appears behind the focus annotations
 
 #### foreground
+contains the focus annotations
+
+- appears in front of bubbles
+- displays name of the event
+- displays percentage of all individuals at given focus at given timepoint
 
 #### modal
+displays the explanatory and informational text
+
+- appears in the center of the canvas
+- each text item appears for 15 seconds
+- text fades in and out for one second
