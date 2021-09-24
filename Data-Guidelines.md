@@ -1,4 +1,8 @@
-The Force-directed Graph library accepts [JSON](https://en.wikipedia.org/wiki/JSON) data in the form of an array with one object per record, e.g. `[{"var1": "value1", "var2": "value2", ...}, {"var1": "value1", "var2": "value2", ...}, ...]`.
+The Force-directed Graph library accepts [JSON](https://en.wikipedia.org/wiki/JSON) data in the form of an array with one object per record, e.g.:
+```
+[
+  {
+    "var1": "value1", "var2": "value2", ...}, {"var1": "value1", "var2": "value2", ...}, ...]`.
 The renderer visualizes event data with **one record per individual per state** plus the required variables specified below.
 
 ## Data structure
