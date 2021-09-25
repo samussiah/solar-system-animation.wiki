@@ -1,9 +1,28 @@
-The Force-directed Graph library accepts [JSON](https://en.wikipedia.org/wiki/JSON) data in the form of an array with one object per record, e.g.:
+The Force-directed Graph library accepts [JSON](https://en.wikipedia.org/wiki/JSON) data in the form of an array with one object per record.  The library expects **one record per individual per state** plus the required variables specified below.
+
+For example, this array contains the first individual's first two states: Home from day 1 to day 270 and Hospitalization from day 271 to day 402.  Home appears at the origin as indicated by its event order value of 0, and at a position of 0°.  Hospitalization appears at the first orbit around the origin and at position of -45°.  The angle of each orbit corresponds to a position along a 360° circle.
+
 ```
 [
-  {
-    "var1": "value1", "var2": "value2", ...}, {"var1": "value1", "var2": "value2", ...}, ...]`.
-The renderer visualizes event data with **one record per individual per state** plus the required variables specified below.
+    {
+        "id": "0",
+        "event": "Home",
+        "event_order": 0,
+        "event_position": "0",
+        "start_timepoint": 1,
+        "end_timepoint": 270
+    },
+    {
+        "id": "0",
+        "event": "Hospitalization",
+        "event_order": 1,
+        "event_position": "-45",
+        "start_timepoint": 271,
+        "end_timepoint": 302
+    },
+    ...
+]
+```
 
 ## Data structure
 one record per individual per state with the start and end timepoints of the state
@@ -33,3 +52,5 @@ the first few records of the [test dataset](https://raw.githubusercontent.com/Rh
 |01-001|Adverse Event|3|19|26|
 |01-001|Concomitant Medication|2|1|97|
 |01-001|Enrollment|1|1|1|
+
+
