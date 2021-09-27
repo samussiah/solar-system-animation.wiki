@@ -1,6 +1,6 @@
 The Force-directed Graph library accepts [JSON](https://en.wikipedia.org/wiki/JSON) data in the form of an array with one object per record.  The library expects **one record per individual per state** plus the required variables specified below.
 
-For example, this array contains the first individual's first two states: Home from day 1 to day 270 and Hospitalization from day 271 to day 402.  Home appears at the origin as indicated by its event order value of 0, and at a position of 0°.  Hospitalization appears at the first orbit around the origin and at position of -45°.  The angle of each orbit corresponds to a position along a 360° circle.
+For example, this array contains the first individual's first two states: Home from day 1 to day 270 and Hospitalization from day 271 to day 402.  Home appears at the origin as indicated by its event order value of 0, and at a position of 0°.  Hospitalization appears at the first orbit around the origin and at a position of -45°.  The angle of each orbit corresponds to a position along a 360° circle.
 
 ```
 [
@@ -34,8 +34,8 @@ required and optional variables:
 |:--------|:--------|:----------|:------------|:---------:|
 |`id_var`|_id_|**character**|unique identifier of each individual|**Yes**|
 |`event_var`|_event_|**character**|label of event type|**Yes**|
-|`event_order_var`|_event_order_|**numeric**|order and order of event|**No**|
-|`event_position_var`|_event_position_|**numeric**|angle of event along orbit|**No**|
+|`event_order_var`|_event_order_|**numeric**|order and order of event|**Yes**|
+|`event_position_var`|_event_position_|**numeric**|angle of event along orbit|**Yes**|
 |`start_timepoint_var`|_stdy_|**numeric**|start day - not required if start date is present|**Yes**|
 |`end_timepoint_var`|_endy_|**numeric**|end day|**Yes**|
 |`duration_var`|_duration_|**numeric**|duration of event|**No**|
@@ -44,13 +44,18 @@ required and optional variables:
 |`shapeBy.variable`|`<user-defined>`|**character**|shape aesthetic|**No**|
 
 ## Example data
-the first few records of the [test dataset](https://raw.githubusercontent.com/RhoInc/data-library/master/data/clinical-trials/renderer-specific/adtimelines.csv):
+the first few records of an [example dataset](https://github.com/samussiah/force-directed-graph/blob/master/test-page/data/adverse-event-outcome.csv):
 
-| id | event | event_order | stdy | endy |
-|:---|:------|:------------|:-----|:-----|
-|01-001|Adverse Event|3|57|86|
-|01-001|Adverse Event|3|19|26|
-|01-001|Concomitant Medication|2|1|97|
-|01-001|Enrollment|1|1|1|
-
+| id | event_order | event | event_position | stdy | endy | color | shape | duration |
+|:---|:------------|:------|:---------------|:-----|:-----|:------|:------|:---------|
+|1|0|Onset|0|0|1|Onset|Not Treated|2|
+|1|1|Severe|45|1|4|Severe|Not Treated|4|
+|1|2|Rescue Meds|15|4|26|Severe|Rescue Meds|23|
+|1|3|Recovered / Resolved with Sequelae|0|26|38|Severe|Rescue Meds|13|
+|1|4|Minor Loss|5|38|38|Severe|Rescue Meds|1|
+|2|0|Onset|0|0|1|Onset|Not Treated|2|
+|2|1|Moderate|0|1|13|Moderate|Not Treated|13|
+|2|2|Standard of Care|0|13|36|Moderate|Standard of Care|24|
+|2|3|Not Resolved|20|36|44|Moderate|Standard of Care|9|
+|2|4|Minor Gain|-5|44|44|Moderate|Standard of Care|1|
 
